@@ -71,5 +71,10 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 ## Лицензия
 [MIT](LICENSE)
 
+## Инструкции по Happ
+- [Где взять ключ для Happ](guides/happ-klyuch.md)
+- [Как настроить Happ на iPhone](guides/happ-iphone.md)
+- [Happ: ошибка подключения – что проверить](guides/happ-oshibka.md)
+
 ## Компания
 PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
