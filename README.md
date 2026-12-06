@@ -74,7 +74,7 @@ Questions about the service: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_V
 - [Happ connection error: what to check](guides/happ-oshibka.md)
 
 ## Operator
-PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
+PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
 
 ## License
 [MIT](LICENSE)

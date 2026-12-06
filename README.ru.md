@@ -77,4 +77,4 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 - [Happ: ошибка подключения – что проверить](guides/happ-oshibka.md)
 
 ## Компания
-PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
+PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
