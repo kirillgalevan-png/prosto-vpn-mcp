@@ -70,3 +70,6 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 
 ## Лицензия
 [MIT](LICENSE)
+
+## Компания
+PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).

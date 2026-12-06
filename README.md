@@ -68,5 +68,8 @@ The server does not ask for personal data and does not store conversations. What
 ## Support
 Questions about the service: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport) or [prostoi.net](https://prostoi.net). Issues with this description can be reported in this repository.
 
+## Operator
+PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
+
 ## License
 [MIT](LICENSE)
