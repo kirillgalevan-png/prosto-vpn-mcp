@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.prostoi/vpn",
+  "title": "Prosto VPN",
+  "description": "Prosto VPN: server countries, Happ setup guides and plan details, based on prostoi.net",
+  "version": "0.1.0",
+  "websiteUrl": "https://prostoi.net",
+  "icons": [
+    {
+      "src": "https://prostoi.net/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.prostoi.net/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/kirillgalevan-png/prosto-vpn-mcp",
+    "source": "github"
+  }
+}
