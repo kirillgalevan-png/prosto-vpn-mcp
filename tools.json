@@ -1,0 +1,102 @@
+{
+  "endpoint": "https://mcp.prostoi.net/mcp",
+  "retrieved": "2026-12-07",
+  "tools": [
+    {
+      "name": "plans_and_trial",
+      "title": "Тарифы и пробный период Prosto VPN",
+      "description": "Возвращает тарифы Prosto VPN с ценами в рублях за каждый срок подписки, объём трафика, число устройств и условия пробного периода со ссылкой на Telegram-бот сервиса.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Тарифы и пробный период Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "servers",
+      "title": "Страны серверов Prosto VPN",
+      "description": "Возвращает число стран серверов Prosto VPN и список основных стран с городами и типами серверов, серверы для мобильной сети и автовыбор сервера.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Страны серверов Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "guides_search",
+      "title": "Поиск статей блога Prosto VPN",
+      "description": "Ищет статьи и инструкции блога Prosto VPN (настройка Happ, VPN на телефоне, компьютере, телевизоре и роутере, частые ошибки) и возвращает до 5 статей с кратким описанием и ссылкой.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Тема поиска, например «happ на телевизор» или «vpn отключается на android»"
+          },
+          "limit": {
+            "description": "Сколько статей вернуть, от 1 до 5",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "title": "Поиск статей блога Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "router_lead",
+      "title": "Роутер с Prosto VPN",
+      "description": "Возвращает описание роутера с предустановленным Prosto VPN, состав комплектов, статус продаж и ссылку на заявку в Telegram.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Роутер с Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

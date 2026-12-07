@@ -1,7 +1,5 @@
 # Как настроить Happ на Windows и Mac
 
-> **Prosto VPN:** подписка для Happ, первые 7 дней бесплатно и 100 ₽ на баланс, без карты. Дальше 299 ₽ за месяц или от 249 ₽ в месяц при оплате за год. Оплата в Telegram-боте: СБП или криптовалюта (USDT). [Получить подписку в боте @prostovpnrubot](https://t.me/prostovpnrubot?start=v1_p6_github)
-
 Happ на компьютере ставится за 3–5 минут: установщик с официального сайта happ.info (для Mac с чипом Apple – из App Store), ссылка-подписка от VPN-сервиса и режим VPN (TUN).
 
 ## Шаги для Windows
@@ -39,3 +37,6 @@ Happ на компьютере ставится за 3–5 минут: уста�
 
 ---
 Инструкции с картинками: [prostoi.net/blog/happ-na-pk](https://prostoi.net/blog/happ-na-pk) и [prostoi.net/blog/happ-na-mac](https://prostoi.net/blog/happ-na-mac).
+
+---
+Prosto VPN – подписка для Happ с пробным периодом 7 дней. Подробнее на сайте: [prostoi.net](https://prostoi.net).

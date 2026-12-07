@@ -1,33 +1,6 @@
-# Prosto VPN: a subscription for the Happ app, 7 days free
+# Prosto VPN MCP server
 
 [Русская версия](README.ru.md)
-
-**[Prosto VPN](https://prostoi.net/ai)** is a VPN subscription for the Happ app. One subscription works on your phone, computer and TV.
-
-**[Get 7 days free in the Telegram bot →](https://t.me/prostovpnrubot?start=v1_p6_github)**
-
-| | |
-|---|---|
-| Trial | 7 days free and 100 RUB on your balance, no card needed |
-| Price after the trial | 299 RUB per month, or from 249 RUB per month when paid yearly |
-| Payment | SBP (Russian Faster Payments) or USDT |
-| Devices | iPhone, Android, Windows, macOS, Android TV, router |
-| How it works | the bot gives you a subscription link, you add it to Happ in a few taps |
-| Support | [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport), support@prostoi.net |
-
-The Telegram bot and the website are in Russian for now.
-
-Useful pages (in Russian):
-- [How the free trial works](https://prostoi.net/blog/vpn-s-probnym-periodom)
-- [Prosto VPN reviews](https://prostoi.net/otzyvy)
-- [Happ guides: setup, keys, errors](https://prostoi.net/blog/happ)
-- [Router with Prosto VPN preinstalled](https://prostoi.net/router)
-
-Guides in this repository (in Russian): [VPN with a free trial: how to test it in 7 days](guides/vpn-trial.md), [Happ on iPhone](guides/happ-iphone.md), [Happ on Android](guides/happ-android.md), [Happ on Windows and Mac](guides/happ-windows-mac.md), [Happ subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
-
----
-
-## Prosto VPN MCP server for AI assistants
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io) server that answers questions about [Prosto VPN](https://prostoi.net), a VPN subscription for the Happ app. It returns plans and trial terms, server countries, setup guides from the Prosto VPN blog and information about a router with Prosto VPN preinstalled. Answers are in Russian and are built from the data published on prostoi.net, so they match the website.
 
@@ -105,3 +78,13 @@ PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: support@pr
 
 ## License
 [MIT](LICENSE)
+
+## About Prosto VPN
+
+[Prosto VPN](https://prostoi.net) is a VPN subscription service for the Happ app, operated by PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). The website and support are in Russian. Support: support@prostoi.net.
+
+Setup guides in this repository (in Russian): [how the trial works](guides/vpn-trial.md), [Happ on iPhone](guides/happ-iphone.md), [Happ on Android](guides/happ-android.md), [Happ on Windows and Mac](guides/happ-windows-mac.md), [subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
+
+## What is in this repository
+
+The server itself runs on the Prosto VPN side; this repository holds its public description so that the endpoint can be reviewed and connected: `server.json` (official MCP Registry entry), `tools.json` (tool names, input schemas and annotations as returned by `tools/list`), `.mcp.json` and `gemini-extension.json` (client configuration), `llms-install.md` (installation notes for agents). All tools are read-only and return public data from prostoi.net; the server does not ask for personal data and does not accept payments.

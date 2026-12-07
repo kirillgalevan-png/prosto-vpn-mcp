@@ -1,32 +1,6 @@
-# Prosto VPN: подписка для Happ, 7 дней бесплатно
+# MCP-сервер Prosto VPN
 
 [English version](README.md)
-
-**[Prosto VPN](https://prostoi.net)** – это VPN-подписка для приложения Happ. Одна подписка работает на телефоне, компьютере и телевизоре.
-
-**[Получить 7 дней бесплатно в Telegram-боте →](https://t.me/prostovpnrubot?start=v1_p6_github)**
-
-| | |
-|---|---|
-| Пробный период | 7 дней бесплатно и 100 ₽ на баланс, карта не нужна |
-| Цена после пробного периода | 299 ₽ за месяц или от 249 ₽ в месяц при оплате за год |
-| Оплата | СБП или USDT |
-| Устройства | iPhone, Android, Windows, macOS, Android TV, роутер |
-| Как подключиться | бот выдаёт ссылку подписки, её добавляют в Happ в пару нажатий |
-| Поддержка | [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport), support@prostoi.net |
-
-Полезные страницы:
-- [Как устроен пробный период](https://prostoi.net/blog/vpn-s-probnym-periodom)
-- [Отзывы о Prosto VPN](https://prostoi.net/otzyvy)
-- [Всё про Happ: установка, ключи, ошибки](https://prostoi.net/blog/happ)
-- [Роутер с уже настроенным Prosto VPN](https://prostoi.net/router)
-- [Prosto VPN в ИИ-ассистентах](https://prostoi.net/ai)
-
-Инструкции в этом репозитории: [VPN с пробным периодом: как проверить сервис за 7 дней](guides/vpn-trial.md), [Happ на iPhone](guides/happ-iphone.md), [Happ на Android](guides/happ-android.md), [Happ на Windows и Mac](guides/happ-windows-mac.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
-
----
-
-## MCP-сервер Prosto VPN для ИИ-ассистентов
 
 Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io), который отвечает ИИ-ассистентам на вопросы о [Prosto VPN](https://prostoi.net), подписке для приложения Happ. Он возвращает тарифы и условия пробного периода, страны серверов, инструкции из блога Prosto VPN и сведения о роутере с уже установленным Prosto VPN. Ответы на русском и собираются из данных сайта prostoi.net, поэтому совпадают с сайтом.
 
@@ -104,3 +78,13 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 
 ## Компания
 PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
+
+## О сервисе Prosto VPN
+
+[Prosto VPN](https://prostoi.net) – VPN-подписка для приложения Happ. Оператор: PROSTO VPN LTD (Республика Сейшелы, Company No. 248759). Поддержка: support@prostoi.net.
+
+Инструкции в этом репозитории: [как устроен пробный период](guides/vpn-trial.md), [Happ на iPhone](guides/happ-iphone.md), [Happ на Android](guides/happ-android.md), [Happ на Windows и Mac](guides/happ-windows-mac.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
+
+## Что лежит в репозитории
+
+Сам сервер работает на стороне Prosto VPN. Здесь его публичное описание, чтобы точку подключения можно было проверить: `server.json` (запись в официальном реестре MCP), `tools.json` (имена инструментов, схемы входа и аннотации, как их отдаёт `tools/list`), `.mcp.json` и `gemini-extension.json` (настройки клиентов), `llms-install.md` (заметки по установке для агентов). Все инструменты только читают публичные данные prostoi.net; сервер не просит личных данных и не принимает платежи.

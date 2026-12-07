@@ -1,7 +1,5 @@
 # Как настроить Happ на iPhone
 
-> **Prosto VPN** – подписка для Happ: 7 дней бесплатно и 100 ₽ на баланс, карта не нужна. [Получить в Telegram-боте →](https://t.me/prostovpnrubot?start=v1_p6_github)
-
 Happ на iPhone настраивается за пару минут: приложение из App Store плюс ссылка-подписка от VPN-сервиса. Своих серверов у Happ нет, без подписки список будет пустым.
 
 ## Что понадобится
@@ -32,6 +30,8 @@ Happ на iPhone настраивается за пару минут: прило
 Если в регионе не находится обычный Happ, подписка так же добавляется в «Happ - Proxy Utility Plus».
 
 ---
-Подписка для Happ от Prosto VPN: 7 дней бесплатно без карты – бот [@prostovpnrubot](https://t.me/prostovpnrubot?start=v1_p6_github), инструкция с картинками – [Happ на айфон: установка и настройка](https://prostoi.net/blog/happ-na-ayfon).
 
 Как устроен пробный период и что будет после него: [VPN с пробным периодом: 7 дней бесплатно](https://prostoi.net/blog/vpn-s-probnym-periodom).
+
+---
+Prosto VPN – подписка для Happ с пробным периодом 7 дней. Подробнее на сайте: [prostoi.net](https://prostoi.net).

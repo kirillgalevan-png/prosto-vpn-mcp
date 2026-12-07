@@ -1,7 +1,5 @@
 # Как настроить Happ на Android
 
-> **Prosto VPN:** подписка для Happ, первые 7 дней бесплатно и 100 ₽ на баланс, без карты. Дальше 299 ₽ за месяц или от 249 ₽ в месяц при оплате за год. Оплата в Telegram-боте: СБП или криптовалюта (USDT). [Получить подписку в боте @prostovpnrubot](https://t.me/prostovpnrubot?start=v1_p6_github)
-
 Happ на Android настраивается за пару минут: приложение из Google Play плюс ссылка-подписка от VPN-сервиса. Своих серверов у Happ нет, без подписки список будет пустым.
 
 ## Что понадобится
@@ -35,3 +33,6 @@ Android экономит заряд и закрывает фоновые при�
 
 ---
 Инструкция с картинками: [prostoi.net/blog/happ-na-android](https://prostoi.net/blog/happ-na-android).
+
+---
+Prosto VPN – подписка для Happ с пробным периодом 7 дней. Подробнее на сайте: [prostoi.net](https://prostoi.net).
