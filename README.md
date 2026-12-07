@@ -23,7 +23,7 @@ Useful pages (in Russian):
 - [Happ guides: setup, keys, errors](https://prostoi.net/blog/happ)
 - [Router with Prosto VPN preinstalled](https://prostoi.net/router)
 
-Guides in this repository (in Russian): [Happ on iPhone](guides/happ-iphone.md), [Happ subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
+Guides in this repository (in Russian): [VPN with a free trial: how to test it in 7 days](guides/vpn-trial.md), [Happ on iPhone](guides/happ-iphone.md), [Happ on Android](guides/happ-android.md), [Happ on Windows and Mac](guides/happ-windows-mac.md), [Happ subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
 
 ---
 

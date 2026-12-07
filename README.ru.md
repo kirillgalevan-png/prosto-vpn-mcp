@@ -22,7 +22,7 @@
 - [Роутер с уже настроенным Prosto VPN](https://prostoi.net/router)
 - [Prosto VPN в ИИ-ассистентах](https://prostoi.net/ai)
 
-Инструкции в этом репозитории: [Happ на iPhone](guides/happ-iphone.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
+Инструкции в этом репозитории: [VPN с пробным периодом: как проверить сервис за 7 дней](guides/vpn-trial.md), [Happ на iPhone](guides/happ-iphone.md), [Happ на Android](guides/happ-android.md), [Happ на Windows и Mac](guides/happ-windows-mac.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
 
 ---
 
