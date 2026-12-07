@@ -79,6 +79,38 @@ PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: support@pr
 ## License
 [MIT](LICENSE)
 
+## How to verify the server
+
+The endpoint is public and needs no credentials, so every claim in this README can be checked with `curl`.
+
+Health and the list of served profiles:
+```bash
+curl -s https://mcp.prostoi.net/health
+```
+
+Protocol handshake (stateless requests are accepted, no session is required):
+```bash
+curl -s https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
+```
+Expected: `serverInfo.name` is `prosto-vpn`, capabilities list `tools`.
+
+List the tools and compare them with [`tools.json`](tools.json):
+```bash
+curl -s https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+Call a tool:
+```bash
+curl -s https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"servers","arguments":{}}}'
+```
+Expected: a text block in Russian that starts with `Prosto VPN:` and lists server countries, plus `structuredContent` with the same data. The server only reads public data from prostoi.net: there are no write tools, no sign-in and no personal data in requests.
+
 ## About Prosto VPN
 
 [Prosto VPN](https://prostoi.net) is a VPN subscription service for the Happ app, operated by PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). The website and support are in Russian. Support: support@prostoi.net.

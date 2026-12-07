@@ -79,6 +79,30 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 ## Компания
 PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
 
+## Как проверить сервер
+
+Адрес открыт и не требует ключей, поэтому всё написанное здесь можно проверить через `curl`.
+
+Состояние и список профилей:
+```bash
+curl -s https://mcp.prostoi.net/health
+```
+
+Список инструментов (сравните с файлом [`tools.json`](tools.json)):
+```bash
+curl -s https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Вызов инструмента:
+```bash
+curl -s https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"servers","arguments":{}}}'
+```
+В ответе – текст, который начинается с «Prosto VPN:» и перечисляет страны серверов, и те же данные в `structuredContent`. Сервер только читает публичные данные prostoi.net: инструментов записи, входа и личных данных в запросах нет.
+
 ## О сервисе Prosto VPN
 
 [Prosto VPN](https://prostoi.net) – VPN-подписка для приложения Happ. Оператор: PROSTO VPN LTD (Республика Сейшелы, Company No. 248759). Поддержка: support@prostoi.net.
