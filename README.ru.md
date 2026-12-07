@@ -1,6 +1,32 @@
-# MCP-сервер Prosto VPN
+# Prosto VPN: подписка для Happ, 7 дней бесплатно
 
 [English version](README.md)
+
+**[Prosto VPN](https://prostoi.net)** – это VPN-подписка для приложения Happ. Одна подписка работает на телефоне, компьютере и телевизоре.
+
+**[Получить 7 дней бесплатно в Telegram-боте →](https://t.me/prostovpnrubot?start=v1_p6_github)**
+
+| | |
+|---|---|
+| Пробный период | 7 дней бесплатно и 100 ₽ на баланс, карта не нужна |
+| Цена после пробного периода | 299 ₽ за месяц или от 249 ₽ в месяц при оплате за год |
+| Оплата | СБП или USDT |
+| Устройства | iPhone, Android, Windows, macOS, Android TV, роутер |
+| Как подключиться | бот выдаёт ссылку подписки, её добавляют в Happ в пару нажатий |
+| Поддержка | [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport), support@prostoi.net |
+
+Полезные страницы:
+- [Как устроен пробный период](https://prostoi.net/blog/vpn-s-probnym-periodom)
+- [Отзывы о Prosto VPN](https://prostoi.net/otzyvy)
+- [Всё про Happ: установка, ключи, ошибки](https://prostoi.net/blog/happ)
+- [Роутер с уже настроенным Prosto VPN](https://prostoi.net/router)
+- [Prosto VPN в ИИ-ассистентах](https://prostoi.net/ai)
+
+Инструкции в этом репозитории: [Happ на iPhone](guides/happ-iphone.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
+
+---
+
+## MCP-сервер Prosto VPN для ИИ-ассистентов
 
 Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io), который отвечает ИИ-ассистентам на вопросы о [Prosto VPN](https://prostoi.net), подписке для приложения Happ. Он возвращает тарифы и условия пробного периода, страны серверов, инструкции из блога Prosto VPN и сведения о роутере с уже установленным Prosto VPN. Ответы на русском и собираются из данных сайта prostoi.net, поэтому совпадают с сайтом.
 
