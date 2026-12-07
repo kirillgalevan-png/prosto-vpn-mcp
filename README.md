@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) server that answers questions about [Prosto VPN](https://prostoi.net), a VPN subscription for the Happ app. It returns plans and trial terms, server countries, setup guides from the Prosto VPN blog and information about a router with Prosto VPN preinstalled. Answers are in Russian and are built from the data published on prostoi.net, so they match the website.
+A remote [Model Context Protocol](https://modelcontextprotocol.io) server that answers questions about [Prosto VPN](https://prostoi.net), a VPN service for phones, computers and TVs that connects through the Happ, INCY or v2RayTun app. It returns plans and trial terms, server countries, setup guides from the Prosto VPN blog and information about a router with Prosto VPN preinstalled. Answers are in Russian and are built from the data published on prostoi.net, so they match the website.
 
 This repository contains the description and connection settings only. The server itself is hosted by Prosto VPN, so there is nothing to install or run.
 
@@ -72,6 +72,7 @@ Questions about the service: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_V
 - [Where to get a key for Happ](guides/happ-klyuch.md)
 - [How to set up Happ on iPhone](guides/happ-iphone.md)
 - [Happ connection error: what to check](guides/happ-oshibka.md)
+- INCY, a free client for phones and computers: [setup guide](https://prostoi.net/blog/incy) (on prostoi.net)
 
 ## Operator
 PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
@@ -113,7 +114,7 @@ Expected: a text block in Russian that starts with `Prosto VPN:` and lists serve
 
 ## About Prosto VPN
 
-[Prosto VPN](https://prostoi.net) is a VPN subscription service for the Happ app, operated by PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). The website and support are in Russian. Support: support@prostoi.net.
+[Prosto VPN](https://prostoi.net) is a VPN service for phones, computers and TVs that connects through the Happ, INCY or v2RayTun app. It is operated by PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). The website and support are in Russian. Support: support@prostoi.net.
 
 Setup guides in this repository (in Russian): [how the trial works](guides/vpn-trial.md), [Happ on iPhone](guides/happ-iphone.md), [Happ on Android](guides/happ-android.md), [Happ on Windows and Mac](guides/happ-windows-mac.md), [subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
 

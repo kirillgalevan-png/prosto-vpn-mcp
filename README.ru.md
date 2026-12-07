@@ -2,7 +2,7 @@
 
 [English version](README.md)
 
-Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io), который отвечает ИИ-ассистентам на вопросы о [Prosto VPN](https://prostoi.net), подписке для приложения Happ. Он возвращает тарифы и условия пробного периода, страны серверов, инструкции из блога Prosto VPN и сведения о роутере с уже установленным Prosto VPN. Ответы на русском и собираются из данных сайта prostoi.net, поэтому совпадают с сайтом.
+Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io), который отвечает ИИ-ассистентам на вопросы о [Prosto VPN](https://prostoi.net) – VPN-сервисе для телефона, компьютера и телевизора, который подключается через приложение Happ, INCY или v2RayTun. Он возвращает тарифы и условия пробного периода, страны серверов, инструкции из блога Prosto VPN и сведения о роутере с уже установленным Prosto VPN. Ответы на русском и собираются из данных сайта prostoi.net, поэтому совпадают с сайтом.
 
 В этом репозитории только описание и настройки подключения. Сам сервер работает на стороне Prosto VPN, так что ставить и запускать ничего не нужно.
 
@@ -75,6 +75,7 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 - [Где взять ключ для Happ](guides/happ-klyuch.md)
 - [Как настроить Happ на iPhone](guides/happ-iphone.md)
 - [Happ: ошибка подключения – что проверить](guides/happ-oshibka.md)
+- INCY – бесплатный клиент для телефона и компьютера, инструкция: https://prostoi.net/blog/incy
 
 ## Компания
 PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
@@ -105,7 +106,7 @@ curl -s https://mcp.prostoi.net/mcp \
 
 ## О сервисе Prosto VPN
 
-[Prosto VPN](https://prostoi.net) – VPN-подписка для приложения Happ. Оператор: PROSTO VPN LTD (Республика Сейшелы, Company No. 248759). Поддержка: support@prostoi.net.
+[Prosto VPN](https://prostoi.net) – VPN-сервис для телефона, компьютера и телевизора. Подключается через приложение Happ, INCY или v2RayTun. Оператор: PROSTO VPN LTD (Республика Сейшелы, Company No. 248759). Поддержка: support@prostoi.net.
 
 Инструкции в этом репозитории: [как устроен пробный период](guides/vpn-trial.md), [Happ на iPhone](guides/happ-iphone.md), [Happ на Android](guides/happ-android.md), [Happ на Windows и Mac](guides/happ-windows-mac.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
 
