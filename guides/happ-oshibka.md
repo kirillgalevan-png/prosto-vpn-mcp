@@ -25,3 +25,5 @@
 
 ---
 Подписка для Happ от Prosto VPN: 7 дней бесплатно без карты – бот [@prostovpnrubot](https://t.me/prostovpnrubot?start=v1_p6_github), подробный разбор ошибок – [Ошибка в Happ: ошибка ядра, Xray и TLS](https://prostoi.net/blog/happ-oshibka).
+
+Как устроен пробный период и что будет после него: [VPN с пробным периодом: 7 дней бесплатно](https://prostoi.net/blog/vpn-s-probnym-periodom).

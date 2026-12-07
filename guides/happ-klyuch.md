@@ -29,3 +29,5 @@ Happ – бесплатное приложение-клиент. Своих се
 
 ---
 Подписка для Happ от Prosto VPN: 7 дней бесплатно без карты – бот [@prostovpnrubot](https://t.me/prostovpnrubot?start=v1_p6_github), подробная инструкция – [Ключи для Happ: что это и где их брать](https://prostoi.net/blog/happ-klyuchi).
+
+Как устроен пробный период и что будет после него: [VPN с пробным периодом: 7 дней бесплатно](https://prostoi.net/blog/vpn-s-probnym-periodom).
