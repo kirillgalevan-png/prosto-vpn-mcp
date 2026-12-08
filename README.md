@@ -68,6 +68,16 @@ The server does not ask for personal data and does not store conversations. What
 ## Support
 Questions about the service: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport) or [prostoi.net](https://prostoi.net). Issues with this description can be reported in this repository.
 
+## Free tools
+Free browser tools on prostoi.net, no sign-up and no subscription needed (pages in Russian):
+- [Internet speed test](https://prostoi.net/speedtest) – download, upload and ping
+- [What is my IP](https://prostoi.net/moy-ip) – IP address, country and provider
+- [VPN check](https://prostoi.net/proverka-vpn) – whether the VPN hides your IP, WebRTC leak test
+- [QR code generator](https://prostoi.net/qr-kod) – a QR code from a link or text
+- [All tools](https://prostoi.net/instrumenty)
+
+The MCP server does not run these checks itself: a speed or IP test only makes sense from the user's own device, so the server links to the tools instead.
+
 ## Happ guides (in Russian)
 - [Where to get a key for Happ](guides/happ-klyuch.md)
 - [How to set up Happ on iPhone](guides/happ-iphone.md)
