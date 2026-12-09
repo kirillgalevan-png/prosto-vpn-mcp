@@ -21,10 +21,14 @@ All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempo
 
 | Tool | What it returns | Parameters |
 |---|---|---|
-| `plans_and_trial` | Prosto VPN plans for each subscription period, traffic and device limits, trial terms and a link to the Telegram bot | none |
-| `servers` | The number of server countries and the main countries with cities and server types | none |
+| `plans_and_trial` | Prosto VPN plans for each subscription period, traffic and device limits, trial terms | none |
+| `free_trial` | Trial terms (length, balance bonus, whether a card is needed) and the steps to start it in the Telegram bot | none |
+| `payment_methods` | Payment methods, price for each period and refund terms from the public offer | none |
+| `setup_for_device` | Happ setup steps for one device and a link to the full guide | `device` (required: `iphone`, `android`, `windows`, `mac`, `tv`, `router`) |
+| `connection_help` | What to check first when the VPN does not connect or Happ shows an error, related articles and the support contact | `problem` (string, up to 200 characters, optional) |
+| `servers` | The number of server countries, the main countries with cities and server types, servers for mobile networks and auto-select | none |
 | `guides_search` | Up to 5 blog articles with setup guides (Happ, phones, computers, TVs, routers, common errors) with a short summary and a link | `query` (string, 1–200 characters, required), `limit` (1–5) |
-| `router_lead` | A description of the router with Prosto VPN preinstalled, bundle options, sales status and a link to leave a request | none |
+| `router_info` | The router with Prosto VPN preinstalled: bundles, sales status and a link to the router page | none |
 
 ## Connect
 
