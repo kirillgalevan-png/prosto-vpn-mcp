@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "net.prostoi/vpn",
   "title": "Prosto VPN",
-  "description": "Prosto VPN: plans, trial, payment, Happ setup per device, troubleshooting, servers and guides from prostoi.net",
+  "description": "Prosto VPN: plans, trial, 70+ server countries, device setup guides and router info (prostoi.net).",
   "version": "0.2.0",
-  "websiteUrl": "https://prostoi.net",
+  "websiteUrl": "https://prostoi.net/ai",
   "icons": [
     {
       "src": "https://prostoi.net/web-app-manifest-512x512.png",

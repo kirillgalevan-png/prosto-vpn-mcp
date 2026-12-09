@@ -1,7 +1,7 @@
 {
   "name": "prosto-vpn",
-  "version": "0.1.2",
-  "description": "Prosto VPN: plans and free trial terms, server countries and Happ setup guides from prostoi.net. Remote, read-only, no sign-in.",
+  "version": "0.2.0",
+  "description": "Prosto VPN (prostoi.net): plans and trial, payment, 70+ server countries, device setup guides, connection help and router info. Remote, read-only, no sign-in.",
   "mcpServers": {
     "prosto-vpn": {
       "httpUrl": "https://mcp.prostoi.net/mcp"
