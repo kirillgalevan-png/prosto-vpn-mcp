@@ -75,6 +75,16 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 ## Лицензия
 [MIT](LICENSE)
 
+## Бесплатные инструменты
+Работают в браузере на prostoi.net, без регистрации и без подписки:
+- [Проверка скорости интернета](https://prostoi.net/speedtest) – загрузка, отдача и пинг
+- [Мой IP](https://prostoi.net/moy-ip) – IP-адрес, страна и провайдер
+- [Проверка VPN](https://prostoi.net/proverka-vpn) – скрывает ли VPN ваш IP, утечка WebRTC
+- [Генератор QR-кода](https://prostoi.net/qr-kod) – QR-код из ссылки или текста
+- [Все инструменты](https://prostoi.net/instrumenty)
+
+Сам MCP-сервер эти проверки не выполняет: скорость и IP имеет смысл мерить только с устройства пользователя, поэтому сервер даёт ссылки на инструменты.
+
 ## Инструкции по Happ
 - [Где взять ключ для Happ](guides/happ-klyuch.md)
 - [Как настроить Happ на iPhone](guides/happ-iphone.md)
