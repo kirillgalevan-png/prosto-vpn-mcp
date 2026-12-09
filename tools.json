@@ -1,11 +1,38 @@
 {
   "endpoint": "https://mcp.prostoi.net/mcp",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-09",
+  "profiles": {
+    "https://mcp.prostoi.net/mcp": [
+      "plans_and_trial",
+      "free_trial",
+      "payment_methods",
+      "setup_for_device",
+      "connection_help",
+      "servers",
+      "guides_search",
+      "router_info"
+    ],
+    "https://mcp.prostoi.net/openai/mcp": [
+      "servers",
+      "guides_search",
+      "router_info"
+    ],
+    "https://mcp.prostoi.net/direct/mcp": [
+      "plans_and_trial",
+      "free_trial",
+      "payment_methods",
+      "setup_for_device",
+      "connection_help",
+      "servers",
+      "guides_search",
+      "router_lead"
+    ]
+  },
   "tools": [
     {
       "name": "plans_and_trial",
       "title": "Тарифы и пробный период Prosto VPN",
-      "description": "Возвращает тарифы Prosto VPN с ценами в рублях за каждый срок подписки, объём трафика, число устройств и условия пробного периода со ссылкой на Telegram-бот сервиса.",
+      "description": "Возвращает тарифы Prosto VPN по срокам подписки, объём трафика, число устройств и условия пробного периода. Источник: страница тарифов сайта prostoi.net.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -23,9 +50,111 @@
       }
     },
     {
+      "name": "free_trial",
+      "title": "Пробный период Prosto VPN: как включить",
+      "description": "Возвращает условия пробного периода Prosto VPN (срок, бонус на баланс, нужна ли карта) и шаги его включения в Telegram-боте. Источник: сайт prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Пробный период Prosto VPN: как включить",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "payment_methods",
+      "title": "Оплата и возврат Prosto VPN",
+      "description": "Возвращает способы оплаты подписки Prosto VPN, стоимость по срокам и условия возврата по оферте. Источник: сайт prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Оплата и возврат Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "setup_for_device",
+      "title": "Настройка Prosto VPN на устройстве",
+      "description": "Возвращает шаги настройки Prosto VPN в приложении Happ для выбранного устройства (iPhone, Android, Windows, Mac, телевизор, роутер) и ссылку на подробную инструкцию. Источник: статьи блога prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "enum": [
+              "iphone",
+              "android",
+              "windows",
+              "mac",
+              "tv",
+              "router"
+            ],
+            "description": "Устройство: iphone (и iPad), android, windows, mac, tv (телевизор с Android TV) или router"
+          }
+        },
+        "required": [
+          "device"
+        ]
+      },
+      "annotations": {
+        "title": "Настройка Prosto VPN на устройстве",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "connection_help",
+      "title": "Если Prosto VPN или Happ не подключается",
+      "description": "Возвращает порядок проверки, когда VPN не подключается или приложение Happ показывает ошибку: что сделать первым, статьи с разбором и контакт поддержки. Источник: статьи блога prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "problem": {
+            "description": "Что происходит, например «ошибка ядра в Happ» или «подключён, но сайты не открываются»",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "Если Prosto VPN или Happ не подключается",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "servers",
       "title": "Страны серверов Prosto VPN",
-      "description": "Возвращает число стран серверов Prosto VPN и список основных стран с городами и типами серверов, серверы для мобильной сети и автовыбор сервера.",
+      "description": "Возвращает число стран серверов Prosto VPN и список основных стран с городами и типами серверов, серверы для мобильной сети и автовыбор сервера. Источник: список серверов сервиса.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -45,7 +174,7 @@
     {
       "name": "guides_search",
       "title": "Поиск статей блога Prosto VPN",
-      "description": "Ищет статьи и инструкции блога Prosto VPN (настройка Happ, VPN на телефоне, компьютере, телевизоре и роутере, частые ошибки) и возвращает до 5 статей с кратким описанием и ссылкой.",
+      "description": "Ищет статьи и инструкции блога Prosto VPN (настройка Happ, VPN на телефоне, компьютере, телевизоре и роутере, частые ошибки) и возвращает до 5 статей с кратким описанием и ссылкой. Источник: блог prostoi.net.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -79,9 +208,9 @@
       }
     },
     {
-      "name": "router_lead",
+      "name": "router_info",
       "title": "Роутер с Prosto VPN",
-      "description": "Возвращает описание роутера с предустановленным Prosto VPN, состав комплектов, статус продаж и ссылку на заявку в Telegram.",
+      "description": "Возвращает описание роутера с предустановленным Prosto VPN, состав комплектов, статус продаж и ссылку на страницу роутера. Источник: страница prostoi.net/router.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",

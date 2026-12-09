@@ -21,7 +21,7 @@ This is a hosted remote server. Do not clone, build or run anything: there is no
    }
    ```
    If the client does not accept `type`, omit it and keep `url`.
-3. Check the connection by listing tools. Four read-only tools are expected: `plans_and_trial`, `servers`, `guides_search`, `router_lead`. A quick test call is `guides_search` with `{"query": "happ на телевизор", "limit": 3}`.
+3. Check the connection by listing tools. Eight read-only tools are expected: `plans_and_trial`, `free_trial`, `payment_methods`, `setup_for_device`, `connection_help`, `servers`, `guides_search`, `router_info`. A quick test call is `guides_search` with `{"query": "happ на телевизор", "limit": 3}`.
 4. If the connection fails, open `https://mcp.prostoi.net/health`: it should return JSON with `"ok": true`.
 
 Answers are in Russian. The server does not need the user's personal data, so do not ask for it.
