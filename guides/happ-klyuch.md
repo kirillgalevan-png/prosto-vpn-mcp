@@ -29,7 +29,7 @@ Happ – бесплатное приложение-клиент. Своих се
 
 ---
 
-Как устроен пробный период и что будет после него: [VPN с пробным периодом: 7 дней бесплатно](https://prostoi.net/blog/vpn-s-probnym-periodom).
+Условия пробного периода и порядок продления: [Пробный период Prosto VPN](https://prostoi.net/blog/vpn-s-probnym-periodom).
 
 ---
 Prosto VPN – подписка для Happ с пробным периодом 7 дней. Подробнее на сайте: [prostoi.net](https://prostoi.net).

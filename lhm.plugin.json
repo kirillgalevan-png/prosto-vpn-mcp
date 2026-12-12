@@ -1,8 +1,8 @@
 {
   "identifier": "prosto-vpn",
   "name": "Prosto VPN",
-  "version": "0.2.0",
-  "description": "Remote read-only MCP server of Prosto VPN (prostoi.net): plans and trial, payment, 70+ server countries, device setup guides, connection help and router info. No sign-in. Answers in Russian.",
+  "version": "0.3.2",
+  "description": "Remote read-only MCP server of Prosto VPN (prostoi.net): plans, 70+ server countries, Happ setup guides, connection diagnostics, router info, and live outage telemetry. No authentication required.",
   "homepage": "https://prostoi.net/ai",
   "cloudEndpoint": "https://mcp.prostoi.net/mcp",
   "tags": [
@@ -16,7 +16,7 @@
     {
       "locale": "ru-RU",
       "name": "Prosto VPN",
-      "description": "Удалённый MCP-сервер Prosto VPN (prostoi.net), только чтение: тарифы и пробный период, оплата, серверы в 70+ странах, настройка на устройствах, помощь при проблемах и информация о роутере. Вход не нужен. Ответы на русском."
+      "description": "Удалённый read-only MCP-сервер Prosto VPN (prostoi.net): тарифы, серверы в 70+ странах, настройка Happ, диагностика подключения, информация о роутере и мониторинг доступности сервисов. Без авторизации."
     }
   ]
 }
