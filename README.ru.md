@@ -2,50 +2,60 @@
 
 [English version](README.md)
 
-Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io), который отвечает ИИ-ассистентам на вопросы о [Prosto VPN](https://prostoi.net) – VPN-сервисе для телефона, компьютера и телевизора, который подключается через приложение Happ, INCY или v2RayTun. Он возвращает тарифы и условия пробного периода, страны серверов, инструкции из блога Prosto VPN и сведения о роутере с уже установленным Prosto VPN. Ответы на русском и собираются из данных сайта prostoi.net, поэтому совпадают с сайтом.
+Удалённый read-only сервер [Model Context Protocol](https://modelcontextprotocol.io) (`v0.3.2`) для Prosto VPN (`prostoi.net`): возвращает структурированные справочные данные о тарифах, серверах в 70+ странах, настройке подписки в приложении Happ и текущем статусе доступности сервисов и сети.
 
-В этом репозитории только описание и настройки подключения. Сам сервер работает на стороне Prosto VPN, так что ставить и запускать ничего не нужно.
-
-| | |
-|---|---|
-| Адрес | `https://mcp.prostoi.net/mcp` |
-| Транспорт | Streamable HTTP |
-| Авторизация | не нужна |
-| Доступ | только чтение |
-| Политика конфиденциальности | https://mcp.prostoi.net/privacy |
-| Имя в реестре | `net.prostoi/vpn` |
-
-## Инструменты
-
-Все инструменты только читают данные (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`) и возвращают текст в Markdown вместе со `structuredContent`.
-
-| Инструмент | Что возвращает | Параметры |
-|---|---|---|
-| `plans_and_trial` | тарифы Prosto VPN по срокам подписки, объём трафика и число устройств, условия пробного периода | нет |
-| `free_trial` | условия пробного периода (срок, бонус на баланс, нужна ли карта) и шаги его включения в Telegram-боте | нет |
-| `payment_methods` | способы оплаты, стоимость по срокам и условия возврата по оферте | нет |
-| `setup_for_device` | шаги настройки Happ для одного устройства и ссылку на подробную инструкцию | `device` (обязательный: `iphone`, `android`, `windows`, `mac`, `tv`, `router`) |
-| `connection_help` | что проверить первым, когда VPN не подключается или Happ показывает ошибку, статьи с разбором и контакт поддержки | `problem` (строка до 200 знаков, необязательный) |
-| `servers` | число стран серверов, основные страны с городами и типами серверов, серверы для мобильной сети и автовыбор | нет |
-| `guides_search` | до 5 статей блога с инструкциями (Happ, телефоны, компьютеры, телевизоры, роутеры, частые ошибки) с кратким описанием и ссылкой | `query` (строка 1–200 знаков, обязательный), `limit` (1–5) |
-| `router_info` | роутер с предустановленным Prosto VPN: комплекты, статус продаж и ссылку на страницу роутера | нет |
+В этом репозитории находятся только спецификация сервера, схемы инструментов и настройки подключения. Сервер работает удалённо; локальная установка и ключи доступа не требуются.
 
 ## Подключение
 
-### Claude (claude.ai и приложение)
-Настройки → Коннекторы → Добавить свой коннектор, адрес `https://mcp.prostoi.net/mcp`.
+| Параметр | Значение |
+|---|---|
+| Endpoint | `https://mcp.prostoi.net/mcp` |
+| Транспорт | Streamable HTTP |
+| Авторизация | Не требуется |
+| Доступ | Только чтение (`read-only`) |
+| Конфиденциальность | [https://mcp.prostoi.net/privacy](https://mcp.prostoi.net/privacy) (персональные данные не сохраняются) |
+| Имя в реестре | `net.prostoi/vpn` |
+| Версия | `0.3.2` |
+| Карточка сервера | [https://mcp.prostoi.net/.well-known/mcp/server-card.json](https://mcp.prostoi.net/.well-known/mcp/server-card.json) |
+| Источники данных | [https://prostoi.net/llms.txt](https://prostoi.net/llms.txt) · [`server.json`](server.json) · [`tools.json`](tools.json) |
 
-### Claude Code
-```bash
-claude mcp add --transport http prosto-vpn https://mcp.prostoi.net/mcp
-```
+Профили: `/mcp` – 12 инструментов; `/openai/mcp` – 3 инструмента (`servers`, `guides_search`, `router_info`).
 
-### VS Code
-```bash
-code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.net/mcp"}'
-```
+## Инструменты (`/mcp`, 12 инструментов)
 
-### Cursor
+Все инструменты принимают необязательный параметр `lang` (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; по умолчанию русский) и объявляют `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`.
+
+| Инструмент | Что возвращает | Параметры | Аннотации |
+|---|---|---|---|
+| `plans_and_trial` | Сроки подписки, лимиты трафика и устройств, условия пробного периода | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `free_trial` | Параметры пробного периода (срок, бонус на баланс, требование карты) и порядок активации | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `payment_methods` | Способы оплаты (СБП или USDT), стоимость по срокам и условия возврата | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `setup_for_device` | Шаги настройки приложения Happ для выбранной платформы | `device` (`iphone`\|`android`\|`windows`\|`mac`\|`tv`\|`router`, обязательный), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `connection_help` | Диагностика при ошибках подключения или работы клиента Happ | `problem?` (строка, ≤200 символов), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `servers` | География серверов в 70+ странах, города и типы серверов | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `guides_search` | Поиск по справочным материалам настройки и диагностики | `query` (строка, 1–200 символов, обязательный), `limit?` (целое 1–5), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `router_info` | Параметры комплектов роутера с предустановленным клиентом и статус доступности | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `service_status` | Текущий статус доступности 36 отслеживаемых сервисов в РФ или интернета | `service` (slug из списка, обязательный), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `internet_status` | Текущий статус интернета и данные о перебоях по городам РФ | `city?` (строка), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `white_lists` | Статус региональных белых списков по городу или сервису | `query?` (строка), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `create_own_vpn` | Условия партнёрской программы 50/50 (white-label) и расчёт модели | `audience?`, `conversion_pct?`, `price_rub?`, `retention_pct?`, `months?` (`1`\|`2`\|`3`\|`6`\|`12`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+
+Полные JSON-схемы входных параметров приведены в [`tools.json`](tools.json).
+
+## Подключение в клиентах
+
+### Claude (claude.ai / Desktop / Claude Code)
+- **Web / Desktop:** Settings → Connectors → Add custom connector → `https://mcp.prostoi.net/mcp`
+- **Claude Code:**
+  ```bash
+  claude mcp add --transport http prosto-vpn https://mcp.prostoi.net/mcp
+  ```
+
+### ChatGPT
+- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (профиль из 3 инструментов) или `https://mcp.prostoi.net/mcp` (12 инструментов), авторизация: None.
+
+### Cursor (и клиенты с конфигом `mcpServers`)
 Добавьте в `~/.cursor/mcp.json`:
 ```json
 {
@@ -57,73 +67,59 @@ code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.ne
 }
 ```
 
-### Другие клиенты MCP
-Подключение Streamable HTTP к `https://mcp.prostoi.net/mcp` без авторизации. Проверка работы сервера: `https://mcp.prostoi.net/health`.
+## Проверка (`curl`)
 
-## Примеры вопросов
-- Какие тарифы у Prosto VPN и есть ли пробный период?
-- В каких странах есть серверы Prosto VPN?
-- Как настроить Happ на телевизоре?
-- Есть ли роутер с уже настроенным Prosto VPN?
-
-## Конфиденциальность
-Сервер не просит персональные данные и не хранит переписку. Что пишется в журналы и сколько хранится, описано в [политике конфиденциальности](https://mcp.prostoi.net/privacy).
-
-## Поддержка
-Вопросы о сервисе: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport) или [prostoi.net](https://prostoi.net). Ошибки в этом описании можно отправить в issues репозитория.
-
-## Лицензия
-[MIT](LICENSE)
-
-## Бесплатные инструменты
-Работают в браузере на prostoi.net, без регистрации и без подписки:
-- [Проверка скорости интернета](https://prostoi.net/speedtest) – загрузка, отдача и пинг
-- [Мой IP](https://prostoi.net/moy-ip) – IP-адрес, страна и провайдер
-- [Проверка VPN](https://prostoi.net/proverka-vpn) – скрывает ли VPN ваш IP, утечка WebRTC
-- [Генератор QR-кода](https://prostoi.net/qr-kod) – QR-код из ссылки или текста
-- [Все инструменты](https://prostoi.net/instrumenty)
-
-Сам MCP-сервер эти проверки не выполняет: скорость и IP имеет смысл мерить только с устройства пользователя, поэтому сервер даёт ссылки на инструменты.
-
-## Инструкции по Happ
-- [Где взять ключ для Happ](guides/happ-klyuch.md)
-- [Как настроить Happ на iPhone](guides/happ-iphone.md)
-- [Happ: ошибка подключения – что проверить](guides/happ-oshibka.md)
-- INCY – бесплатный клиент для телефона и компьютера, инструкция: https://prostoi.net/blog/incy
-
-## Компания
-PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Поддержка: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
-
-## Как проверить сервер
-
-Адрес открыт и не требует ключей, поэтому всё написанное здесь можно проверить через `curl`.
-
-Состояние и список профилей:
+### 1. Рукопожатие `initialize`
 ```bash
-curl -s https://mcp.prostoi.net/health
+curl -sS -X POST https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
 ```
 
-Список инструментов (сравните с файлом [`tools.json`](tools.json)):
+### 2. Список инструментов `tools/list`
 ```bash
-curl -s https://mcp.prostoi.net/mcp \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -sS -X POST https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
-Вызов инструмента:
-```bash
-curl -s https://mcp.prostoi.net/mcp \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"servers","arguments":{}}}'
+Сокращённый ответ живого сервера:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "name": "plans_and_trial",
+        "annotations": {
+          "title": "Prosto VPN plans and trial period",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "idempotentHint": true
+        }
+      },
+      { "name": "free_trial" },
+      { "name": "payment_methods" },
+      { "name": "setup_for_device" },
+      { "name": "connection_help" },
+      { "name": "servers" },
+      { "name": "guides_search" },
+      { "name": "router_info" },
+      { "name": "service_status", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "internet_status", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "white_lists", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "create_own_vpn" }
+    ]
+  }
+}
 ```
-В ответе – текст, который начинается с «Prosto VPN:» и перечисляет страны серверов, и те же данные в `structuredContent`. Сервер только читает публичные данные prostoi.net: инструментов записи, входа и личных данных в запросах нет.
 
-## О сервисе Prosto VPN
+Проверка доступности: `curl -sS https://mcp.prostoi.net/health`.
 
-[Prosto VPN](https://prostoi.net) – VPN-сервис для телефона, компьютера и телевизора. Подключается через приложение Happ, INCY или v2RayTun. Оператор: PROSTO VPN LTD (Республика Сейшелы, Company No. 248759). Поддержка: support@prostoi.net.
+## Оператор и лицензия
 
-Инструкции в этом репозитории: [как устроен пробный период](guides/vpn-trial.md), [Happ на iPhone](guides/happ-iphone.md), [Happ на Android](guides/happ-android.md), [Happ на Windows и Mac](guides/happ-windows-mac.md), [ключ для Happ](guides/happ-klyuch.md), [ошибки в Happ](guides/happ-oshibka.md).
-
-## Что лежит в репозитории
-
-Сам сервер работает на стороне Prosto VPN. Здесь его публичное описание, чтобы точку подключения можно было проверить: `server.json` (запись в официальном реестре MCP), `tools.json` (имена инструментов, схемы входа и аннотации, как их отдаёт `tools/list`), `.mcp.json` и `gemini-extension.json` (настройки клиентов), `llms-install.md` (заметки по установке для агентов). Все инструменты только читают публичные данные prostoi.net; сервер не просит личных данных и не принимает платежи.
+Оператор: PROSTO VPN LTD (Республика Сейшелы, рег. № 248759) – support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport). Лицензия: [MIT](LICENSE).

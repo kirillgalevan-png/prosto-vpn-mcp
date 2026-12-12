@@ -1,6 +1,7 @@
 {
   "endpoint": "https://mcp.prostoi.net/mcp",
-  "retrieved": "2026-12-09",
+  "version": "0.3.2",
+  "retrieved": "2026-12-12",
   "profiles": {
     "https://mcp.prostoi.net/mcp": [
       "plans_and_trial",
@@ -10,36 +11,35 @@
       "connection_help",
       "servers",
       "guides_search",
-      "router_info"
+      "router_info",
+      "service_status",
+      "internet_status",
+      "white_lists",
+      "create_own_vpn"
     ],
     "https://mcp.prostoi.net/openai/mcp": [
       "servers",
       "guides_search",
       "router_info"
-    ],
-    "https://mcp.prostoi.net/direct/mcp": [
-      "plans_and_trial",
-      "free_trial",
-      "payment_methods",
-      "setup_for_device",
-      "connection_help",
-      "servers",
-      "guides_search",
-      "router_lead"
     ]
   },
   "tools": [
     {
       "name": "plans_and_trial",
-      "title": "Тарифы и пробный период Prosto VPN",
-      "description": "Возвращает тарифы Prosto VPN по срокам подписки, объём трафика, число устройств и условия пробного периода. Источник: страница тарифов сайта prostoi.net.",
+      "title": "Prosto VPN plans and trial period",
+      "description": "Returns Prosto VPN (prostoi.net) subscription plans by period with prices in rubles, traffic, number of devices and trial period terms, useful when choosing or comparing a VPN in Russia for iPhone, Android, Windows, Mac or TV. Source: the pricing section of prostoi.net.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
       },
       "annotations": {
-        "title": "Тарифы и пробный период Prosto VPN",
+        "title": "Prosto VPN plans and trial period",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -51,15 +51,20 @@
     },
     {
       "name": "free_trial",
-      "title": "Пробный период Prosto VPN: как включить",
-      "description": "Возвращает условия пробного периода Prosto VPN (срок, бонус на баланс, нужна ли карта) и шаги его включения в Telegram-боте. Источник: сайт prostoi.net.",
+      "title": "Prosto VPN trial period: how to start",
+      "description": "Returns the Prosto VPN (prostoi.net) trial period terms (length, balance bonus, whether a card is needed) and the steps to start a VPN trial on iPhone, Android, Windows, Mac or TV in the Telegram bot. Source: prostoi.net.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
       },
       "annotations": {
-        "title": "Пробный период Prosto VPN: как включить",
+        "title": "Prosto VPN trial period: how to start",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -71,15 +76,20 @@
     },
     {
       "name": "payment_methods",
-      "title": "Оплата и возврат Prosto VPN",
-      "description": "Возвращает способы оплаты подписки Prosto VPN, стоимость по срокам и условия возврата по оферте. Источник: сайт prostoi.net.",
+      "title": "Prosto VPN payment and refunds",
+      "description": "Returns Prosto VPN (prostoi.net) payment methods including SBP (Russian Faster Payments), the price for each subscription period in rubles and refund terms from the public offer. Source: prostoi.net.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
       },
       "annotations": {
-        "title": "Оплата и возврат Prosto VPN",
+        "title": "Prosto VPN payment and refunds",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -91,8 +101,8 @@
     },
     {
       "name": "setup_for_device",
-      "title": "Настройка Prosto VPN на устройстве",
-      "description": "Возвращает шаги настройки Prosto VPN в приложении Happ для выбранного устройства (iPhone, Android, Windows, Mac, телевизор, роутер) и ссылку на подробную инструкцию. Источник: статьи блога prostoi.net.",
+      "title": "Set up Prosto VPN on a device",
+      "description": "Returns the steps to set up Prosto VPN (prostoi.net) in the Happ app on the chosen device (iPhone, iPad, Android, Windows PC, Mac, Smart TV / Android TV, router) and a link to the full guide. Source: the prostoi.net blog.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -107,7 +117,11 @@
               "tv",
               "router"
             ],
-            "description": "Устройство: iphone (и iPad), android, windows, mac, tv (телевизор с Android TV) или router"
+            "description": "Device: iphone (also iPad), android, windows, mac, tv (TV with Android TV) or router"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
           }
         },
         "required": [
@@ -115,7 +129,7 @@
         ]
       },
       "annotations": {
-        "title": "Настройка Prosto VPN на устройстве",
+        "title": "Set up Prosto VPN on a device",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -127,21 +141,25 @@
     },
     {
       "name": "connection_help",
-      "title": "Если Prosto VPN или Happ не подключается",
-      "description": "Возвращает порядок проверки, когда VPN не подключается или приложение Happ показывает ошибку: что сделать первым, статьи с разбором и контакт поддержки. Источник: статьи блога prostoi.net.",
+      "title": "If Prosto VPN or Happ does not connect",
+      "description": "Returns what to check when Prosto VPN (prostoi.net) or the Happ app does not connect or shows an error on iPhone, Android, PC or TV: what to do first, related guides and the support contact. Source: the prostoi.net blog.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "problem": {
-            "description": "Что происходит, например «ошибка ядра в Happ» или «подключён, но сайты не открываются»",
+            "description": "What happens, for example \"Happ shows a core error\" or \"connected, but websites do not open\"",
             "type": "string",
             "maxLength": 200
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
           }
         }
       },
       "annotations": {
-        "title": "Если Prosto VPN или Happ не подключается",
+        "title": "If Prosto VPN or Happ does not connect",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -153,15 +171,20 @@
     },
     {
       "name": "servers",
-      "title": "Страны серверов Prosto VPN",
-      "description": "Возвращает число стран серверов Prosto VPN и список основных стран с городами и типами серверов, серверы для мобильной сети и автовыбор сервера. Источник: список серверов сервиса.",
+      "title": "Prosto VPN server countries",
+      "description": "Returns the number of Prosto VPN (prostoi.net) server countries and the main countries with cities and server types, servers for mobile networks (LTE) and automatic server selection for users in Russia and abroad. Source: the service server list.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
       },
       "annotations": {
-        "title": "Страны серверов Prosto VPN",
+        "title": "Prosto VPN server countries",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -173,8 +196,8 @@
     },
     {
       "name": "guides_search",
-      "title": "Поиск статей блога Prosto VPN",
-      "description": "Ищет статьи и инструкции блога Prosto VPN (настройка Happ, VPN на телефоне, компьютере, телевизоре и роутере, частые ошибки) и возвращает до 5 статей с кратким описанием и ссылкой. Источник: блог prostoi.net.",
+      "title": "Search Prosto VPN guides",
+      "description": "Searches the Prosto VPN (prostoi.net) blog guides (choosing a VPN in Russia, Happ setup, VPN on iPhone, Android, Windows PC, Mac, TV and router, SBP payment, common errors) and returns up to 5 articles with a short summary and a link. Source: the prostoi.net blog.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -183,13 +206,17 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "Тема поиска, например «happ на телевизор» или «vpn отключается на android»"
+            "description": "Search topic, for example \"happ on a TV\" or \"vpn disconnects on android\""
           },
           "limit": {
-            "description": "Сколько статей вернуть, от 1 до 5",
+            "description": "How many articles to return, from 1 to 5",
             "type": "integer",
             "minimum": 1,
             "maximum": 5
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
           }
         },
         "required": [
@@ -197,7 +224,7 @@
         ]
       },
       "annotations": {
-        "title": "Поиск статей блога Prosto VPN",
+        "title": "Search Prosto VPN guides",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
@@ -209,15 +236,223 @@
     },
     {
       "name": "router_info",
-      "title": "Роутер с Prosto VPN",
-      "description": "Возвращает описание роутера с предустановленным Prosto VPN, состав комплектов, статус продаж и ссылку на страницу роутера. Источник: страница prostoi.net/router.",
+      "title": "Router with Prosto VPN",
+      "description": "Returns a description of the router with Prosto VPN (prostoi.net) preinstalled, the bundles, sales status and a link to the router page. Source: prostoi.net/router.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
       },
       "annotations": {
-        "title": "Роутер с Prosto VPN",
+        "title": "Router with Prosto VPN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "service_status",
+      "title": "Check Russian service or internet status (tools.prostoi.net)",
+      "description": "Returns the latest availability status and check time for one of 36 monitored services in Russia, or for internet, and a link to the status page on tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "sberbank",
+              "ozon",
+              "ozon-bank",
+              "gosuslugi",
+              "mts",
+              "beeline",
+              "megafon",
+              "rostelecom",
+              "tbank",
+              "vk",
+              "yandex",
+              "wildberries",
+              "t2",
+              "vtb",
+              "alfabank",
+              "avito",
+              "ok",
+              "steam",
+              "rutube",
+              "domru",
+              "kinopoisk",
+              "yandex-music",
+              "yota",
+              "pochta-rossii",
+              "ivi",
+              "yandex-taxi",
+              "sbp",
+              "yandex-maps",
+              "raiffeisen",
+              "gazprombank",
+              "sovcombank",
+              "pochtabank",
+              "mkb",
+              "rshb",
+              "mtsbank",
+              "yandex-bank",
+              "internet"
+            ],
+            "description": "Service slug (e.g. sberbank, ozon, gosuslugi, mts, vk, yandex, steam, sbp or internet)"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      },
+      "annotations": {
+        "title": "Check Russian service or internet status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "internet_status",
+      "title": "Check internet outages in Russia by city (tools.prostoi.net)",
+      "description": "Returns the latest home and mobile internet availability for Russia or one city, with the check time and a link to the status page on tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "description": "City name or slug (e.g. moskva, kazan)",
+            "type": "string"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Check internet outages by city",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "white_lists",
+      "title": "Check white lists status by city or service (tools.prostoi.net)",
+      "description": "Returns the latest white-list status for a city or a service in Russia, with the check time and a link to the status page on tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "City name/slug or service name (e.g. kazan, sberbank)",
+            "type": "string"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Check white lists by city or service",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_own_vpn",
+      "title": "Create your own VPN: 50/50 partner program & calculator (Prosto VPN)",
+      "description": "Returns an estimated revenue figure for the Prosto VPN (prostoi.net) white-label 50/50 partner program at the audience size you pass, and a link to prostoi.net/sozdat-svoy-vpn. The figure follows those inputs and is not a promised payout.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "audience": {
+            "description": "Audience size (subscribers), default 100000",
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 1000000
+          },
+          "conversion_pct": {
+            "description": "Conversion to paying users (%), default 3",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 10
+          },
+          "price_rub": {
+            "description": "Monthly subscription price in RUB, default 299",
+            "type": "number",
+            "minimum": 299,
+            "maximum": 10000
+          },
+          "retention_pct": {
+            "description": "Monthly retention (%), default 85",
+            "type": "number",
+            "minimum": 70,
+            "maximum": 95
+          },
+          "months": {
+            "description": "Horizon in months (1, 2, 3, 6, or 12), default 12",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 6
+              },
+              {
+                "type": "number",
+                "const": 12
+              }
+            ]
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Create your own VPN – 50/50 partner program",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,

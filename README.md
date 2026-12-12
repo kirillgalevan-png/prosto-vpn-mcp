@@ -1,51 +1,61 @@
-# Prosto VPN MCP server
+# Prosto VPN MCP Server
 
 [Русская версия](README.ru.md)
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) server that answers questions about [Prosto VPN](https://prostoi.net), a VPN service for phones, computers and TVs that connects through the Happ, INCY or v2RayTun app. It returns plans and trial terms, server countries, setup guides from the Prosto VPN blog and information about a router with Prosto VPN preinstalled. Answers are in Russian and are built from the data published on prostoi.net, so they match the website.
+Read-only remote [Model Context Protocol](https://modelcontextprotocol.io) server (`v0.3.2`) for Prosto VPN (`prostoi.net`): returns structured reference data on plans, 70+ server countries, Happ client setup, and live service/city outage status.
 
-This repository contains the description and connection settings only. The server itself is hosted by Prosto VPN, so there is nothing to install or run.
+This repository contains the server specification, tool schemas, and client configuration only. The endpoint is hosted remotely; no local installation or credentials are required.
 
-| | |
+## Connection
+
+| Field | Value |
 |---|---|
 | Endpoint | `https://mcp.prostoi.net/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | none |
-| Access | read-only |
-| Privacy policy | https://mcp.prostoi.net/privacy |
+| Authentication | None |
+| Access | Read-only |
+| Privacy | [https://mcp.prostoi.net/privacy](https://mcp.prostoi.net/privacy) (no user data stored) |
 | Registry name | `net.prostoi/vpn` |
+| Version | `0.3.2` |
+| Server card | [https://mcp.prostoi.net/.well-known/mcp/server-card.json](https://mcp.prostoi.net/.well-known/mcp/server-card.json) |
+| Source data | [https://prostoi.net/llms.txt](https://prostoi.net/llms.txt) · [`server.json`](server.json) · [`tools.json`](tools.json) |
 
-## Tools
+Profiles: `/mcp` exposes 12 tools; `/openai/mcp` exposes 3 tools (`servers`, `guides_search`, `router_info`).
 
-All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`) and return Markdown text together with `structuredContent`.
+## Tools (`/mcp`, 12 tools)
 
-| Tool | What it returns | Parameters |
-|---|---|---|
-| `plans_and_trial` | Prosto VPN plans for each subscription period, traffic and device limits, trial terms | none |
-| `free_trial` | Trial terms (length, balance bonus, whether a card is needed) and the steps to start it in the Telegram bot | none |
-| `payment_methods` | Payment methods, price for each period and refund terms from the public offer | none |
-| `setup_for_device` | Happ setup steps for one device and a link to the full guide | `device` (required: `iphone`, `android`, `windows`, `mac`, `tv`, `router`) |
-| `connection_help` | What to check first when the VPN does not connect or Happ shows an error, related articles and the support contact | `problem` (string, up to 200 characters, optional) |
-| `servers` | The number of server countries, the main countries with cities and server types, servers for mobile networks and auto-select | none |
-| `guides_search` | Up to 5 blog articles with setup guides (Happ, phones, computers, TVs, routers, common errors) with a short summary and a link | `query` (string, 1–200 characters, required), `limit` (1–5) |
-| `router_info` | The router with Prosto VPN preinstalled: bundles, sales status and a link to the router page | none |
+All tools accept an optional `lang` parameter (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; defaults to Russian) and declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`.
 
-## Connect
+| Tool | Description | Parameters | Annotations |
+|---|---|---|---|
+| `plans_and_trial` | Subscription periods, traffic limits, device count, and trial terms | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `free_trial` | Trial parameters (duration, balance credit, card requirement) and activation steps | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `payment_methods` | Supported payment methods (SBP or USDT), period pricing, and refund policy | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `setup_for_device` | Happ setup instructions for a specific platform | `device` (`iphone`\|`android`\|`windows`\|`mac`\|`tv`\|`router`, required), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `connection_help` | Diagnostic steps for connection or Happ client errors | `problem?` (string, ≤200 chars), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `servers` | Server geography across 70+ countries, cities, and server types | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `guides_search` | Search documentation articles on client setup and troubleshooting | `query` (string, 1–200 chars, required), `limit?` (int 1–5), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `router_info` | Preconfigured router bundle specifications and availability status | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `service_status` | Live availability status for 36 tracked Russian services or general internet | `service` (enum slug, required), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `internet_status` | Live internet status and outage telemetry by Russian city | `city?` (string), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `white_lists` | Regional mobile allowlist status by city or service | `query?` (string), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `create_own_vpn` | B2B white-label 50/50 partner program parameters and revenue calculator | `audience?`, `conversion_pct?`, `price_rub?`, `retention_pct?`, `months?` (`1`\|`2`\|`3`\|`6`\|`12`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 
-### Claude (claude.ai and desktop app)
-Settings → Connectors → Add custom connector, then paste `https://mcp.prostoi.net/mcp`.
+Full input schemas are recorded in [`tools.json`](tools.json).
 
-### Claude Code
-```bash
-claude mcp add --transport http prosto-vpn https://mcp.prostoi.net/mcp
-```
+## Client configuration
 
-### VS Code
-```bash
-code --add-mcp '{"name":"prosto-vpn","type":"http","url":"https://mcp.prostoi.net/mcp"}'
-```
+### Claude (claude.ai / Desktop / Claude Code)
+- **Web / Desktop:** Settings → Connectors → Add custom connector → `https://mcp.prostoi.net/mcp`
+- **Claude Code:**
+  ```bash
+  claude mcp add --transport http prosto-vpn https://mcp.prostoi.net/mcp
+  ```
 
-### Cursor
+### ChatGPT
+- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (3-tool profile) or `https://mcp.prostoi.net/mcp` (12-tool profile), Authentication: None.
+
+### Cursor (and generic `mcpServers` JSON clients)
 Add to `~/.cursor/mcp.json`:
 ```json
 {
@@ -57,81 +67,59 @@ Add to `~/.cursor/mcp.json`:
 }
 ```
 
-### Any other MCP client
-Use a Streamable HTTP connection to `https://mcp.prostoi.net/mcp` without authentication. A health check is available at `https://mcp.prostoi.net/health`.
+## Verification (`curl`)
 
-## Example questions
-- What plans does Prosto VPN have and is there a trial?
-- Which countries does Prosto VPN have servers in?
-- How do I set up Happ on a TV?
-- Is there a router with Prosto VPN already configured?
-
-## Privacy
-The server does not ask for personal data and does not store conversations. What is written to logs and for how long is described in the [privacy policy](https://mcp.prostoi.net/privacy).
-
-## Support
-Questions about the service: Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport) or [prostoi.net](https://prostoi.net). Issues with this description can be reported in this repository.
-
-## Free tools
-Free browser tools on prostoi.net, no sign-up and no subscription needed (pages in Russian):
-- [Internet speed test](https://prostoi.net/speedtest) – download, upload and ping
-- [What is my IP](https://prostoi.net/moy-ip) – IP address, country and provider
-- [VPN check](https://prostoi.net/proverka-vpn) – whether the VPN hides your IP, WebRTC leak test
-- [QR code generator](https://prostoi.net/qr-kod) – a QR code from a link or text
-- [All tools](https://prostoi.net/instrumenty)
-
-The MCP server does not run these checks itself: a speed or IP test only makes sense from the user's own device, so the server links to the tools instead.
-
-## Happ guides (in Russian)
-- [Where to get a key for Happ](guides/happ-klyuch.md)
-- [How to set up Happ on iPhone](guides/happ-iphone.md)
-- [Happ connection error: what to check](guides/happ-oshibka.md)
-- INCY, a free client for phones and computers: [setup guide](https://prostoi.net/blog/incy) (on prostoi.net)
-
-## Operator
-PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). Support: support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport).
-
-## License
-[MIT](LICENSE)
-
-## How to verify the server
-
-The endpoint is public and needs no credentials, so every claim in this README can be checked with `curl`.
-
-Health and the list of served profiles:
+### 1. Initialize handshake
 ```bash
-curl -s https://mcp.prostoi.net/health
+curl -sS -X POST https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
 ```
 
-Protocol handshake (stateless requests are accepted, no session is required):
+### 2. List tools (`tools/list`)
 ```bash
-curl -s https://mcp.prostoi.net/mcp \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
-```
-Expected: `serverInfo.name` is `prosto-vpn`, capabilities list `tools`.
-
-List the tools and compare them with [`tools.json`](tools.json):
-```bash
-curl -s https://mcp.prostoi.net/mcp \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+curl -sS -X POST https://mcp.prostoi.net/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
-Call a tool:
-```bash
-curl -s https://mcp.prostoi.net/mcp \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"servers","arguments":{}}}'
+Abbreviated live response:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "name": "plans_and_trial",
+        "annotations": {
+          "title": "Prosto VPN plans and trial period",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "idempotentHint": true
+        }
+      },
+      { "name": "free_trial" },
+      { "name": "payment_methods" },
+      { "name": "setup_for_device" },
+      { "name": "connection_help" },
+      { "name": "servers" },
+      { "name": "guides_search" },
+      { "name": "router_info" },
+      { "name": "service_status", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "internet_status", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "white_lists", "annotations": { "readOnlyHint": true, "openWorldHint": true } },
+      { "name": "create_own_vpn" }
+    ]
+  }
+}
 ```
-Expected: a text block in Russian that starts with `Prosto VPN:` and lists server countries, plus `structuredContent` with the same data. The server only reads public data from prostoi.net: there are no write tools, no sign-in and no personal data in requests.
 
-## About Prosto VPN
+Health check: `curl -sS https://mcp.prostoi.net/health`.
 
-[Prosto VPN](https://prostoi.net) is a VPN service for phones, computers and TVs that connects through the Happ, INCY or v2RayTun app. It is operated by PROSTO VPN LTD (Republic of Seychelles, Company No. 248759). The website and support are in Russian. Support: support@prostoi.net.
+## Operator & License
 
-Setup guides in this repository (in Russian): [how the trial works](guides/vpn-trial.md), [Happ on iPhone](guides/happ-iphone.md), [Happ on Android](guides/happ-android.md), [Happ on Windows and Mac](guides/happ-windows-mac.md), [subscription key](guides/happ-klyuch.md), [Happ errors](guides/happ-oshibka.md).
-
-## What is in this repository
-
-The server itself runs on the Prosto VPN side; this repository holds its public description so that the endpoint can be reviewed and connected: `server.json` (official MCP Registry entry), `tools.json` (tool names, input schemas and annotations as returned by `tools/list`), `.mcp.json` and `gemini-extension.json` (client configuration), `llms-install.md` (installation notes for agents). All tools are read-only and return public data from prostoi.net; the server does not ask for personal data and does not accept payments.
+Operator: PROSTO VPN LTD (Republic of Seychelles, Company No. 248759) – support@prostoi.net, Telegram [@Prosto_VPNSupport](https://t.me/Prosto_VPNSupport). License: [MIT](LICENSE).

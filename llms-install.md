@@ -1,15 +1,15 @@
-# Installing the Prosto VPN MCP server
+# Installing the Prosto VPN MCP Server
 
-Notes for AI agents (Cline and others) that set up this server for a user.
+Technical instructions for MCP clients and agents.
 
-This is a hosted remote server. Do not clone, build or run anything: there is no code to install and no API key is needed.
+This is a hosted remote read-only server (`v0.3.2`). Do not clone, build, or run local code; no API key or authentication is required.
 
-1. Add a remote MCP server with these settings:
+1. Configure a remote MCP server:
    - name: `prosto-vpn`
    - transport: Streamable HTTP (`streamableHttp` / `http`)
    - url: `https://mcp.prostoi.net/mcp`
    - headers: none
-2. For clients that use an `mcpServers` JSON file, the entry is:
+2. JSON entry for `mcpServers` clients:
    ```json
    {
      "mcpServers": {
@@ -21,7 +21,7 @@ This is a hosted remote server. Do not clone, build or run anything: there is no
    }
    ```
    If the client does not accept `type`, omit it and keep `url`.
-3. Check the connection by listing tools. Eight read-only tools are expected: `plans_and_trial`, `free_trial`, `payment_methods`, `setup_for_device`, `connection_help`, `servers`, `guides_search`, `router_info`. A quick test call is `guides_search` with `{"query": "happ на телевизор", "limit": 3}`.
-4. If the connection fails, open `https://mcp.prostoi.net/health`: it should return JSON with `"ok": true`.
+3. Verify the connection via `tools/list`. Twelve read-only tools are expected on `/mcp`: `plans_and_trial`, `free_trial`, `payment_methods`, `setup_for_device`, `connection_help`, `servers`, `guides_search`, `router_info`, `service_status`, `internet_status`, `white_lists`, `create_own_vpn` (or 3 tools on `/openai/mcp`: `servers`, `guides_search`, `router_info`).
+4. Health endpoint: `https://mcp.prostoi.net/health` returns JSON with `"ok": true`.
 
-Answers are in Russian. The server does not need the user's personal data, so do not ask for it.
+All tools accept an optional `lang` parameter (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; Russian by default). The server does not collect or require personal data.
