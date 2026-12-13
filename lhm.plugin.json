@@ -1,7 +1,7 @@
 {
   "identifier": "prosto-vpn",
   "name": "Prosto VPN",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Remote read-only MCP server of Prosto VPN (prostoi.net): plans, 70+ server countries, Happ setup guides, connection diagnostics, router info, and live outage telemetry. No authentication required.",
   "homepage": "https://prostoi.net/ai",
   "cloudEndpoint": "https://mcp.prostoi.net/mcp",

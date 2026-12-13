@@ -2,7 +2,7 @@
 
 [English version](README.md)
 
-Удалённый read-only сервер [Model Context Protocol](https://modelcontextprotocol.io) (`v0.3.2`) для Prosto VPN (`prostoi.net`): возвращает структурированные справочные данные о тарифах, серверах в 70+ странах, настройке подписки в приложении Happ и текущем статусе доступности сервисов и сети.
+Удалённый read-only сервер [Model Context Protocol](https://modelcontextprotocol.io) (`v0.4.0`) для Prosto VPN (`prostoi.net`): возвращает структурированные справочные данные о тарифах, серверах в 70+ странах, настройке подписки в приложении Happ и текущем статусе доступности сервисов и сети.
 
 В этом репозитории находятся только спецификация сервера, схемы инструментов и настройки подключения. Сервер работает удалённо; локальная установка и ключи доступа не требуются.
 
@@ -16,13 +16,13 @@
 | Доступ | Только чтение (`read-only`) |
 | Конфиденциальность | [https://mcp.prostoi.net/privacy](https://mcp.prostoi.net/privacy) (персональные данные не сохраняются) |
 | Имя в реестре | `net.prostoi/vpn` |
-| Версия | `0.3.2` |
+| Версия | `0.4.0` |
 | Карточка сервера | [https://mcp.prostoi.net/.well-known/mcp/server-card.json](https://mcp.prostoi.net/.well-known/mcp/server-card.json) |
 | Источники данных | [https://prostoi.net/llms.txt](https://prostoi.net/llms.txt) · [`server.json`](server.json) · [`tools.json`](tools.json) |
 
-Профили: `/mcp` – 12 инструментов; `/openai/mcp` – 3 инструмента (`servers`, `guides_search`, `router_info`).
+Профили: `/mcp` – 25 инструментов; `/openai/mcp` – 3 инструмента (`servers`, `guides_search`, `router_info`).
 
-## Инструменты (`/mcp`, 12 инструментов)
+## Инструменты (`/mcp`, 25 инструментов)
 
 Все инструменты принимают необязательный параметр `lang` (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; по умолчанию русский) и объявляют `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`.
 
@@ -36,10 +36,23 @@
 | `servers` | География серверов в 70+ странах, города и типы серверов | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 | `guides_search` | Поиск по справочным материалам настройки и диагностики | `query` (строка, 1–200 символов, обязательный), `limit?` (целое 1–5), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 | `router_info` | Параметры комплектов роутера с предустановленным клиентом и статус доступности | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
-| `service_status` | Текущий статус доступности 36 отслеживаемых сервисов в РФ или интернета | `service` (slug из списка, обязательный), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `service_status` | Текущий статус доступности отслеживаемых сервисов в РФ или интернета | `service` (slug из списка, обязательный), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
 | `internet_status` | Текущий статус интернета и данные о перебоях по городам РФ | `city?` (строка), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
 | `white_lists` | Статус региональных белых списков по городу или сервису | `query?` (строка), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
 | `create_own_vpn` | Условия партнёрской программы 50/50 (white-label) и расчёт модели | `audience?`, `conversion_pct?`, `price_rub?`, `retention_pct?`, `months?` (`1`\|`2`\|`3`\|`6`\|`12`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `password_generator` | Случайный пароль (8–64 символа) с выбором наборов символов | `length?` (int 8–64), `uppercase?`, `lowercase?`, `digits?`, `symbols?`, `exclude_ambiguous?` (boolean), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `qr_code` | QR-код для текста или ссылки: ASCII и (или) встроенный SVG | `text?` (string, ≤106 байт UTF-8), `format?` (`ascii`\|`svg`\|`both`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `speed_test_help` | Инструкция и ссылка на страницу проверки скорости в браузере (сервер ничего не измеряет) | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `check_vpn_help` | Инструкция и ссылка на страницу проверки VPN в браузере (IP, WebRTC, DNS) | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `my_ip_help` | Инструкция и ссылка на страницу «Мой IP» | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `mic_camera_help` | Инструкция и ссылки на страницы проверки микрофона и камеры | `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `city_history` | История доступности интернета в городе России за 24 часа или 7 дней | `city?` (string), `period?` (`24h`\|`7d`), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `service_history` | История доступности отслеживаемого сервиса за 24 часа или 7 дней | `service` (string, обязательный), `period?` (`24h`\|`7d`), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `service_in_city` | Состояние отслеживаемого сервиса в конкретном городе | `service` (string, обязательный), `city` (string, обязательный), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `latest_news` | Лента свежих новостей о сбоях интернета и сервисов | `topic?`, `city?`, `service?` (string), `limit?` (1–20), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `recommend_app` | Рекомендуемое приложение (Happ, INCY или v2RayTun) и инструкция для устройства | `device` (string, 1–40 символов, обязательный), `scenario?` (`single`\|`family`\|`router`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `compare_plans` | Сравнение тарифов на 1, 3, 6 и 12 месяцев с ценой за месяц | `months?` (int 1–12), `budget_rub?` (number), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `outages_digest` | Сводка подтверждённых сбоев сервисов и свежих новостей о состоянии интернета | `topic?` (string), `limit?` (int 1–10), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 
 Полные JSON-схемы входных параметров приведены в [`tools.json`](tools.json).
 
@@ -53,7 +66,7 @@
   ```
 
 ### ChatGPT
-- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (профиль из 3 инструментов) или `https://mcp.prostoi.net/mcp` (12 инструментов), авторизация: None.
+- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (профиль из 3 инструментов) или `https://mcp.prostoi.net/mcp` (25 инструментов), авторизация: None.
 
 ### Cursor (и клиенты с конфигом `mcpServers`)
 Добавьте в `~/.cursor/mcp.json`:

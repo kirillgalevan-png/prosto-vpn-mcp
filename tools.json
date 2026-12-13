@@ -1,7 +1,7 @@
 {
   "endpoint": "https://mcp.prostoi.net/mcp",
-  "version": "0.3.2",
-  "retrieved": "2026-12-12",
+  "version": "0.4.0",
+  "retrieved": "2026-12-13",
   "profiles": {
     "https://mcp.prostoi.net/mcp": [
       "plans_and_trial",
@@ -15,7 +15,20 @@
       "service_status",
       "internet_status",
       "white_lists",
-      "create_own_vpn"
+      "create_own_vpn",
+      "password_generator",
+      "qr_code",
+      "speed_test_help",
+      "check_vpn_help",
+      "my_ip_help",
+      "mic_camera_help",
+      "city_history",
+      "service_history",
+      "service_in_city",
+      "latest_news",
+      "recommend_app",
+      "compare_plans",
+      "outages_digest"
     ],
     "https://mcp.prostoi.net/openai/mcp": [
       "servers",
@@ -453,6 +466,467 @@
       },
       "annotations": {
         "title": "Create your own VPN – 50/50 partner program",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "password_generator",
+      "title": "Random password generator (Prosto VPN)",
+      "description": "Returns a randomly generated password (8-64 chars) with selectable character sets, plus a link to the Prosto VPN (prostoi.net) web tool. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "length": {
+            "description": "Password length from 8 to 64 (default 16)",
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 64
+          },
+          "uppercase": {
+            "description": "Include A-Z uppercase letters (default true)",
+            "type": "boolean"
+          },
+          "lowercase": {
+            "description": "Include a-z lowercase letters (default true)",
+            "type": "boolean"
+          },
+          "digits": {
+            "description": "Include 0-9 digits (default true)",
+            "type": "boolean"
+          },
+          "symbols": {
+            "description": "Include punctuation symbols (default true)",
+            "type": "boolean"
+          },
+          "exclude_ambiguous": {
+            "description": "Exclude ambiguous characters like 0/O/1/l/I (default false)",
+            "type": "boolean"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Password generator",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "qr_code",
+      "title": "QR code generator (Prosto VPN)",
+      "description": "Returns a QR code (ASCII and/or inline SVG, error correction M, up to 106 UTF-8 bytes) for a given text or URL, plus a link to the Prosto VPN (prostoi.net) browser QR tool. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "text": {
+            "description": "Text or URL to encode as QR code (1 to 106 UTF-8 bytes)",
+            "type": "string",
+            "maxLength": 106
+          },
+          "format": {
+            "description": "Output format: ascii, svg, or both (default both)",
+            "type": "string",
+            "enum": [
+              "ascii",
+              "svg",
+              "both"
+            ]
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "QR code generator",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "speed_test_help",
+      "title": "Internet speed test guide (Prosto VPN)",
+      "description": "Returns informational instructions and a localized link to the Prosto VPN (prostoi.net) browser speed test (download, upload, ping, jitter). The server does not measure anything and gives no verdict; open the page. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Internet speed test guide (Prosto VPN)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_vpn_help",
+      "title": "VPN connection check guide (Prosto VPN)",
+      "description": "Returns informational instructions and a localized link to the Prosto VPN (prostoi.net) browser VPN check (IP, WebRTC, DNS). The server does not measure anything and gives no verdict; open the page. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "VPN connection check guide (Prosto VPN)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "my_ip_help",
+      "title": "My IP page guide (Prosto VPN)",
+      "description": "Returns informational instructions and a localized link to the Prosto VPN (prostoi.net) browser My IP page. The server does not measure anything and gives no verdict; open the page. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "My IP page guide (Prosto VPN)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "mic_camera_help",
+      "title": "Microphone and camera test guide (Prosto VPN)",
+      "description": "Returns informational instructions and localized links to the Prosto VPN (prostoi.net) browser microphone and camera test pages. The server does not measure anything and gives no verdict; open the page. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Microphone and camera test guide (Prosto VPN)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "city_history",
+      "title": "Internet availability history by Russian city (tools.prostoi.net)",
+      "description": "Returns read-only 24h or 7d internet availability history for a Russian city from tools.prostoi.net with a localized page URL. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "description": "City name or slug (e.g. moskva, kazan)",
+            "type": "string"
+          },
+          "period": {
+            "description": "History period: 24h or 7d (default 24h)",
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d"
+            ]
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Internet availability history by city",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "service_history",
+      "title": "Russian service availability history (tools.prostoi.net)",
+      "description": "Returns read-only 24h or 7d availability history for a monitored Russian service from tools.prostoi.net with a localized page URL. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service slug (e.g. sberbank, steam, ozon, gosuslugi)"
+          },
+          "period": {
+            "description": "History period: 24h or 7d (default 24h)",
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d"
+            ]
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      },
+      "annotations": {
+        "title": "Service availability history",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "service_in_city",
+      "title": "Check Russian service status in a specific city (tools.prostoi.net)",
+      "description": "Returns read-only status for a monitored Russian service in a specific city from tools.prostoi.net, with an honest fallback when live data is unavailable. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service slug (e.g. sberbank, mts, ozon)"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name or slug (e.g. moskva, kazan)"
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "city"
+        ]
+      },
+      "annotations": {
+        "title": "Check service status in a city",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "latest_news",
+      "title": "Latest Russian internet & service outage news (tools.prostoi.net)",
+      "description": "Returns a read-only feed of latest Russian internet and service outage news from tools.prostoi.net/novosti (no VPN promo, honest fallback). Supports RU/EN/ZH. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "description": "Topic filter (service_outage, mobile_internet, city_internet, white_lists)",
+            "type": "string"
+          },
+          "city": {
+            "description": "City slug filter (e.g. moskva, kazan)",
+            "type": "string"
+          },
+          "service": {
+            "description": "Service slug filter (e.g. sberbank, mts)",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Max items to return (1-20, default 5)",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Latest Russian internet & service outage news",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "recommend_app",
+      "title": "Recommend Prosto VPN app and setup guide by device",
+      "description": "Returns the recommended Prosto VPN (prostoi.net) client app (Happ, INCY, or v2RayTun) and step-by-step guide URL for the specified device/OS and scenario. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Target device or OS (ios/iphone/ipad, android, macos/mac, windows/pc, linux, tv/smart tv/android tv, router)"
+          },
+          "scenario": {
+            "description": "Usage scenario: single device, family (up to 999 devices), or whole-home router",
+            "type": "string",
+            "enum": [
+              "single",
+              "family",
+              "router"
+            ]
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        },
+        "required": [
+          "device"
+        ]
+      },
+      "annotations": {
+        "title": "Recommend Prosto VPN app by device",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "compare_plans",
+      "title": "Compare Prosto VPN subscription plans",
+      "description": "Returns a structured comparison of Prosto VPN (prostoi.net) subscription plans (1, 3, 6, 12 months) with monthly equivalents in rubles, traffic, device limit, payment methods and refund policy. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "months": {
+            "description": "Preferred subscription period in months (1, 3, 6, or 12)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "budget_rub": {
+            "description": "Optional budget ceiling in RUB",
+            "type": "number",
+            "minimum": 1
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Compare Prosto VPN plans",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "outages_digest",
+      "title": "Live service outages and internet news digest (tools.prostoi.net)",
+      "description": "Returns a live read-only digest of confirmed Russian service outages and recent internet status news from tools.prostoi.net and prostoi.net/novosti, with honest fallback if unavailable. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "description": "Optional news topic filter",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Max items per section (1-10, default 5)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Live outages and internet news digest",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
