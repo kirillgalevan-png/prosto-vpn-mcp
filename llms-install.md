@@ -2,7 +2,7 @@
 
 Technical instructions for MCP clients and agents.
 
-This is a hosted remote read-only server (`v0.3.2`). Do not clone, build, or run local code; no API key or authentication is required.
+This is a hosted remote read-only server (`v0.4.0`). Do not clone, build, or run local code; no API key or authentication is required.
 
 1. Configure a remote MCP server:
    - name: `prosto-vpn`
