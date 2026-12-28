@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-Read-only remote [Model Context Protocol](https://modelcontextprotocol.io) server (`v0.4.0`) for Prosto VPN (`prostoi.net`): returns structured reference data on plans, 70+ server countries, Happ client setup, and live service/city outage status.
+Read-only remote [Model Context Protocol](https://modelcontextprotocol.io) server (`v0.5.0`) for Prosto VPN (`prostoi.net`): returns structured reference data on plans, 70+ server countries, Happ client setup, and live service/city outage status.
 
 This repository contains the server specification, tool schemas, and client configuration only. The endpoint is hosted remotely; no local installation or credentials are required.
 
@@ -16,15 +16,15 @@ This repository contains the server specification, tool schemas, and client conf
 | Access | Read-only |
 | Privacy | [https://mcp.prostoi.net/privacy](https://mcp.prostoi.net/privacy) (no user data stored) |
 | Registry name | `net.prostoi/vpn` |
-| Version | `0.4.0` |
+| Version | `0.5.0` |
 | Server card | [https://mcp.prostoi.net/.well-known/mcp/server-card.json](https://mcp.prostoi.net/.well-known/mcp/server-card.json) |
 | Source data | [https://prostoi.net/llms.txt](https://prostoi.net/llms.txt) · [`server.json`](server.json) · [`tools.json`](tools.json) |
 
-Profiles: `/mcp` exposes 25 tools; `/openai/mcp` exposes 3 tools (`servers`, `guides_search`, `router_info`).
+Profiles: `/mcp` exposes 28 tools; `/openai/mcp` exposes 16 tools (`servers`, `guides_search`, `router_info`, `internet_status`, `service_status`, `white_lists`, `my_ip_help`, `speed_test_help`, `check_vpn_help`, `mic_camera_help`, `password_generator`, `qr_code`, `latest_news`, `isp_lookup`, `server_picker`, `internet_report`).
 
-## Tools (`/mcp`, 25 tools)
+## Tools (`/mcp`, 28 tools)
 
-All tools accept an optional `lang` parameter (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; defaults to Russian) and declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`.
+All tools accept an optional `lang` parameter (`ru`, `en`, `zh`, `vi`, `tr`, `de`, `es`, `ar`, `th`; defaults to Russian) and declare `readOnlyHint: true` and `destructiveHint: false`. `idempotentHint` is `true` for every tool except `password_generator` (`false`: each call returns a new password).
 
 | Tool | Description | Parameters | Annotations |
 |---|---|---|---|
@@ -53,6 +53,9 @@ All tools accept an optional `lang` parameter (`ru`, `en`, `zh`, `vi`, `tr`, `de
 | `recommend_app` | Recommended client app (Happ, INCY or v2RayTun) and setup guide for a device | `device` (string, 1–40 chars, required), `scenario?` (`single`\|`family`\|`router`), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 | `compare_plans` | Comparison of 1, 3, 6 and 12 month plans with monthly equivalents | `months?` (int 1–12), `budget_rub?` (number), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
 | `outages_digest` | Digest of confirmed service outages and recent internet status news | `topic?` (string), `limit?` (int 1–10), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `isp_lookup` | Network type of a public IPv4 or IPv6 address: provider network, hosting, or a Prosto VPN server | `ip?` (string, ≤64 chars), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
+| `server_picker` | Up to three example server countries to measure for video, games or work, with a link to the picker page | `purpose?` (`video`\|`games`\|`work`\|`general`), `country?` (string, ≤60 chars), `lang?` | `readOnlyHint: true`, `openWorldHint: false` |
+| `internet_report` | Report on availability of monitored Russian services over the observation window | `service?` (string, ≤40 chars), `lang?` | `readOnlyHint: true`, `openWorldHint: true` |
 
 Full input schemas are recorded in [`tools.json`](tools.json).
 
@@ -66,7 +69,7 @@ Full input schemas are recorded in [`tools.json`](tools.json).
   ```
 
 ### ChatGPT
-- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (3-tool profile) or `https://mcp.prostoi.net/mcp` (25-tool profile), Authentication: None.
+- Developer Mode → Create MCP Connector → URL `https://mcp.prostoi.net/openai/mcp` (16-tool profile) or `https://mcp.prostoi.net/mcp` (28-tool profile), Authentication: None.
 
 ### Cursor (and generic `mcpServers` JSON clients)
 Add to `~/.cursor/mcp.json`:

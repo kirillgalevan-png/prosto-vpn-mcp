@@ -1,7 +1,7 @@
 {
   "endpoint": "https://mcp.prostoi.net/mcp",
-  "version": "0.4.0",
-  "retrieved": "2026-12-13",
+  "version": "0.5.0",
+  "retrieved": "2026-12-28",
   "profiles": {
     "https://mcp.prostoi.net/mcp": [
       "plans_and_trial",
@@ -28,12 +28,28 @@
       "latest_news",
       "recommend_app",
       "compare_plans",
-      "outages_digest"
+      "outages_digest",
+      "isp_lookup",
+      "server_picker",
+      "internet_report"
     ],
     "https://mcp.prostoi.net/openai/mcp": [
       "servers",
       "guides_search",
-      "router_info"
+      "router_info",
+      "internet_status",
+      "service_status",
+      "white_lists",
+      "my_ip_help",
+      "speed_test_help",
+      "check_vpn_help",
+      "mic_camera_help",
+      "password_generator",
+      "qr_code",
+      "latest_news",
+      "isp_lookup",
+      "server_picker",
+      "internet_report"
     ]
   },
   "tools": [
@@ -930,6 +946,106 @@
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "isp_lookup",
+      "title": "Network type of an IP address (prostoi.net)",
+      "description": "Returns whether a public IPv4 or IPv6 address belongs to an internet provider network or to hosting, and whether it is a Prosto VPN (prostoi.net) server. Read-only. Does not return the provider name; links to the page that shows the visitor their own provider. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ip": {
+            "description": "Public IPv4 or IPv6 address as a literal, for example 8.8.8.8. Host names are not accepted",
+            "type": "string",
+            "maxLength": 64
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Network type of an IP address",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "server_picker",
+      "title": "Example server countries to measure (prostoi.net)",
+      "description": "Returns up to three example countries from the Prosto VPN (prostoi.net) server list and what to look at when measuring for video, games or work. Read-only. These are examples, not a measurement: the server picker page measures in the user's browser. Source: prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "description": "What the connection is for: video, games, work or general (default)",
+            "type": "string",
+            "enum": [
+              "video",
+              "games",
+              "work",
+              "general"
+            ]
+          },
+          "country": {
+            "description": "User country: name in Russian or English, or ISO code. Optional",
+            "type": "string",
+            "maxLength": 60
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Example server countries to measure",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "internet_report",
+      "title": "Service availability report (tools.prostoi.net)",
+      "description": "Returns the tools.prostoi.net report on Russian service availability: how many days of data it covers, the report window and, for one service or for the services with the lowest figures, the numbers exactly as the source reports them. Read-only, with an honest fallback if the source is unavailable. Source: tools.prostoi.net.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "service": {
+            "description": "Service slug, for example sberbank or mts. Optional",
+            "type": "string",
+            "maxLength": 40
+          },
+          "lang": {
+            "description": "Answer language: ru, en, zh, vi, tr, de, es, ar, th (other codes fall back to en). Optional: by default the language of the question, otherwise Russian",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Service availability report",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
         "idempotentHint": true
       },
       "execution": {
